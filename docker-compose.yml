@@ -1,0 +1,43 @@
+# Local development services for can_find.
+#
+# Values like ${DB_PASSWORD} are read from the project's .env file,
+# so Laravel and Docker always use the same database settings.
+#
+#   docker compose up -d                   start the database
+#   docker compose --profile tools up -d   start the database + Adminer (http://localhost:8080)
+#   docker compose stop                    stop (data is kept)
+#   docker compose down                    remove containers (data is kept in the volume)
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    container_name: can_find_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD} # applied only when the volume is created for the first time
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer
+    profiles: ["tools"] # not started by default
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+    name: can_find_pgdata # the existing volume, so current data is reused
