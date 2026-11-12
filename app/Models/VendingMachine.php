@@ -39,6 +39,8 @@ class VendingMachine extends Model
      * Machines within $radius meters of a point, nearest first.
      * Adds a "distance_m" column to each result.
      */
+    
+
     #[Scope]
     protected function nearby(Builder $query, float $lat, float $lng, int $radius = 1000, ): void
     {
@@ -53,6 +55,15 @@ class VendingMachine extends Model
     protected function active(Builder $query): void
     {
         $query->where('status', MachineStatus::Active);
+    }
+    
+    #[Scope]
+    protected function sells(Builder $query, int|array $drinkIds ): void
+    {
+        $drinkIds = Arr::wrap($drinkIds);
+        $query->whereHas('machineDrinks', function (Builder $q) use ($drinkIds) {
+            $q->whereIn('drink_id', $drinkIds);
+        });
     }
 
     public function company(): BelongsTo
@@ -86,11 +97,5 @@ class VendingMachine extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
-    }
-    // нужно поработать над скоупом 
-    public function sells(Builder $query, int|array $drinkIds ):void
-    {
-        $drinkIds = Arr::wrap($drinkIds);
-        $query = 
     }
 }
