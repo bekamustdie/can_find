@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,7 +13,7 @@ class NearbyMachinesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -26,9 +26,9 @@ class NearbyMachinesRequest extends FormRequest
         return [
             "lat" => ["required", Rule::numeric()->between(-90, 90)],
             "lng" => ["required", Rule::numeric()->between(-180, 180)],
-            "radius" => ["sometimes", Rule::numeric()->between(50, 5000)],
-            "drinks"=> ["sometimes", Rule::exists("drinks", "id")],
-            "drinks.*"=> ["integer", "distinct", Rule::exists("drinks", "id")],
+            "radius" => ["sometimes", Rule::numeric()->integer()->between(50, 5000)],
+            "drinks" => ["sometimes", "array", "max:10"],
+            "drinks.*" => ["integer", "distinct", Rule::exists("drinks", "id")],
         ];
     }
 }
