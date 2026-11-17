@@ -13,5 +13,5 @@ Route::prefix('v1')->group(function () {
         return ["works"=>"yes"];
     });
 
-    Route::get('/machines', [VendingMachineController::class, 'index']);
+    Route::apiResource('/machines', VendingMachineController::class)->only("index", "store")->middleware('auth:sanctum');
 });

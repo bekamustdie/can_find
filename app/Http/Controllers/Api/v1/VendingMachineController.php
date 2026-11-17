@@ -30,7 +30,7 @@ class VendingMachineController extends ApiController
         return VendingMachineResource::collection($machines);
     }
 
-    public function store(VendingMachineRequest $request, )
+    public function store(VendingMachineRequest $request)
     {
         $machine = VendingMachine::create([
             ...$request->validated(),
