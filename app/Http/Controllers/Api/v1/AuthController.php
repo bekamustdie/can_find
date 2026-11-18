@@ -12,5 +12,6 @@ class AuthController extends Controller
     {
         $data = $request->validated();
         $user = User::create($data);
+        $user->sendEmailVerificationNotification(); 
     }
 }
