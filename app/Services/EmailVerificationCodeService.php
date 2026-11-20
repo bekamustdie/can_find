@@ -20,7 +20,7 @@ class EmailVerificationCodeService
         $code = (string) random_int(100000, 999999);
         $hash = Hash::make($code);
         $expiresAt = now()->addMinutes(15);
-        Cache::put($this->key($user), ['hash'=>$hash, 'user_id'=>$user->id, "attempts"=>0, "expires_at" => $expiresAt->timestamp], $expires_at);
+        Cache::put($this->key($user), ['hash'=>$hash, 'user_id'=>$user->id, "attempts"=>0, "expires_at" => $expiresAt->timestamp], $expiresAt);
         return $code;
     }
 

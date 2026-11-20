@@ -14,10 +14,7 @@ class EmailVerificationCode extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct()
-    {
-        //
-    }
+    public function __construct(private string $code){}
 
     /**
      * Get the notification's delivery channels.
@@ -35,9 +32,11 @@ class EmailVerificationCode extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
+            ->subject('Can find')
+            ->greeting('Hello, Thanks for registration ')
+            ->line("Here is your passcode : {$this->code}")
+            ->salutation('Best regards, Can find Team');
+            
     }
 
     /**
