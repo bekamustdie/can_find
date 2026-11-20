@@ -60,7 +60,8 @@ class User extends Authenticatable implements MustVerifyEmail
     
     public function sendEmailVerificationNotification(): void
     {
-        $service = app(EmailVerificationCodeService::class)ж
+        $service = app(EmailVerificationCodeService::class);
+        
     }
     
 }

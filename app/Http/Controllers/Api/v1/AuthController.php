@@ -14,7 +14,7 @@ class AuthController extends Controller
         $data = $request->validated();
         $user = User::create($data);
         $code = $emailVerificationCode->issue($user);
-        dd($code);
+        
         // $user->;
         
     }

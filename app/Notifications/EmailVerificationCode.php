@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class EmailVerificationCode extends Notification
+class EmailVerificationCode extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -32,7 +32,7 @@ class EmailVerificationCode extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Can find')
+            ->subject("{$this->code}Your Can Find verification code")
             ->greeting('Hello, Thanks for registration ')
             ->line("Here is your passcode : {$this->code}")
             ->salutation('Best regards, Can find Team');
