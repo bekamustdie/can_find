@@ -13,9 +13,7 @@ class AuthController extends ApiController
     {
         $data = $request->validated();
         $user = User::create($data);
-        $user->send
-        
-        // $user->;
+        $emailVerificationCode->send($user);
         
     }
 }
