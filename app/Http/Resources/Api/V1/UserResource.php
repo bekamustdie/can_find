@@ -15,8 +15,15 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" =>$this->id->onl,
+            "id" =>$this->id,
             "name" =>$this->name,
+            "role" =>$this->role,
+            "reputation" =>$this->reputation,
+            "email" =>$this->when($request->user()?->id()=== $this->id, $this->email),
+            "email_verified" =>$this->email_verified,
+            "created_at" =>$this->created_at,
+            "submissions_count" =>$this->whenCounted("submissions"),
+
         ];
     }
 }
