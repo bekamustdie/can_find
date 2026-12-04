@@ -19,7 +19,6 @@ class UserResource extends JsonResource
             "name" =>$this->name,
             "role" =>$this->role,
             "reputation" =>$this->reputation,
-            "email" =>$this->when($request->user()?->id === $this->id, $this->email),
             "email_verified" =>$this->hasVerifiedEmail(),
             "created_at" =>$this->created_at,
             "submissions_count" =>$this->whenCounted("submissions"),

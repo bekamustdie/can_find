@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Services\EmailVerificationCodeService;
 
 
 // role and reputation are intentionally not fillable: users must not be able to set them via the API.
@@ -61,7 +62,13 @@ class User extends Authenticatable implements MustVerifyEmail
     public function sendEmailVerificationNotification(): void
     {
         $service = app(EmailVerificationCodeService::class);
+        $service->send($this);
         
     }
+
+    protected $attributes = [
+        'role'=>'user',
+        'reputation'=>0
+    ];
     
 }
