@@ -23,7 +23,7 @@ class VerifyEmailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "code"=>"|digits:6"
+            "code"=>"required|string|digits:6"
         ];
     }
 }

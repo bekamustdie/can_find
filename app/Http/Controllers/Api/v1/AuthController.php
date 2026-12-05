@@ -19,6 +19,5 @@ class AuthController extends ApiController
         $deviceName = $request->input('device_name', 'web');
         $token = $user->createToken($deviceName)->plainTextToken;
         return $this->created([ "user"=> new MeResource($user),"token"=>$token]);
-        
     }
 }
