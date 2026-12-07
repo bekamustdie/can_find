@@ -33,7 +33,8 @@ class EmailVerificationController extends ApiController
 		if ($user->hasVerifiedEmail()){
 			return $this->success(message:'This email is already verified');
 		}
-		
+		$user->sendEmailVerificationNotification();
+		return $this->success(new MeResource($user), message: "Verification code sent check your email");
 
 	}
 }
