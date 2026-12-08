@@ -8,6 +8,7 @@ use App\Http\Requests\Api\V1\LoginRequest;
 use App\Models\User;
 use App\Services\EmailVerificationCodeService;
 use App\Http\Resources\Api\V1\MeResource;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -38,5 +39,10 @@ class AuthController extends ApiController
         $deviceName = $request->input('device_name', 'web');
         $token = $this->issueToken($user, $deviceName);
         return $this->success(["user"=>new MeResource($user), "token"=>$token], message:"Login successful");
+    }
+
+    public function logout(Request $request){
+        $user_id = $request->user()->id();
+        
     }
 }
