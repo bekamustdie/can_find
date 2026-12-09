@@ -46,4 +46,10 @@ class AuthController extends ApiController
         $user->currentAccessToken()->delete();
         return $this->success(message:"Logged out");
     }
+
+    public function me(Request $request)
+    {
+        $user = $request->user();
+        return $this->success(new MeResource($user));
+    }
 }
