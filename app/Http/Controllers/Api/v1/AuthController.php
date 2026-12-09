@@ -42,7 +42,8 @@ class AuthController extends ApiController
     }
 
     public function logout(Request $request){
-        $user_id = $request->user()->id();
-        
+        $user = $request->user();
+        $user->currentAccessToken()->delete();
+        return $this->success(message:"Logged out");
     }
 }
