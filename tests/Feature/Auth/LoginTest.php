@@ -1,16 +1,18 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Auth;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
-class VendingMachineScopesTest extends TestCase
+class LoginTest extends TestCase
 {
     /**
      * A basic feature test example.
      */
+    use RefreshDatabase;
+    
     public function test_example(): void
     {
         $response = $this->get('/');
