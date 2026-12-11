@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\User;
 
 class LoginTest extends TestCase
 {
@@ -13,10 +14,30 @@ class LoginTest extends TestCase
      */
     use RefreshDatabase;
     
-    public function test_example(): void
+    public function test_user_can_login_with_right_credentials(): void
     {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
+        $user = User::factory()->create(["password"=>"secret123"]);
+        $response  = $this->postJson("/api/v1/login",[
+            'email' => $user->email,
+            'password' => 'secret123',
+            'device_name' => 'test',
+        ]);
+        $response->assertOk()
+            ->assertJsonPath("data.user.id", $user->id)
+            ->assertJsonStructure(["data"=>["user","token"]]);
     }
+
+     public function test_user_can_not_login_with_wrong_credentials(): void
+    {
+        $user = User::factory()->create(["password"=>"secret123"]);
+        $response  = $this->postJson("/api/v1/login",[
+            'email' => $user->email,
+            'password' => 'secret',
+            'device_name' => 'test',
+        ]);
+        $response->assertNotFound()
+            ->assertJsonPath("success", false)
+            ->assertJsonStructure(["success","message"]);
+    }
+
 }
