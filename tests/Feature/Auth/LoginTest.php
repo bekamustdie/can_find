@@ -39,5 +39,17 @@ class LoginTest extends TestCase
             ->assertJsonPath("success", false)
             ->assertJsonStructure(["success","message"]);
     }
+     public function test_user_can_not_login_with_unknown_email(): void
+    {
+        $user = User::factory()->create(["password"=>"secret123"]);
+        $response  = $this->postJson("/api/v1/login",[
+            'email' => "asdfasdfffd@gmail.com",
+            'password' => $user->password,
+            'device_name' => 'test',
+        ]);
+        $response->assertNotFound()
+            ->assertJsonPath("success", false)
+            ->assertJsonStructure(["success","message"]);
+    }
 
 }
