@@ -14,11 +14,11 @@ class LogoutTest extends TestCase
     public function test_user_can_logout(): void
     {
         $user = User::factory()->create();
-        Sanctum::actingAs($user);
-        $response = $this->postJson("/api/v1/logout");
+        $token = $user->createToken('iPhone')->plainTextToken;
+        $response = $this->withToken($token)->postJson('/api/v1/logout');
         $response->assertOk()
             ->assertJsonPath("message","Logged out");
-        $this->assertDatabaseHas('users',["id"=>$user->id]);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
     }
     public function test_user_cant_logout(): void
     {
